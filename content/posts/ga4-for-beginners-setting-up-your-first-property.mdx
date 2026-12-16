@@ -4,28 +4,28 @@ description: "A step-by-step walkthrough of creating a Google Analytics 4 proper
 date: "2026-10-30"
 pillar: "analytics"
 tags: ["GA4", "Google Analytics", "tutorial"]
-tldr: "Setting up GA4 for the first time goes wrong on decisions that are hard to undo later, not a missing snippet. Create a dedicated property (not just an account) if this is for an employer or client. Add a Web data stream to get your Measurement ID, and install via Google Tag Manager if you'll add more tags later — it saves you from touching code again. Before you publish anything, decide which events actually matter (scroll depth, outbound clicks, time on page) and mark them as key events. And give GA4 24-48 hours before trusting any report beyond Realtime."
+tldr: "Setting up GA4 for the first time goes wrong on decisions that are hard to undo later, not a missing snippet. Create a dedicated property (not just an account) if this is for an employer or client. Add a Web data stream to get your Measurement ID, and install via Google Tag Manager if you'll add more tags later. It saves you from touching code again. Before you publish anything, decide which events actually matter (scroll depth, outbound clicks, time on page) and mark them as key events. Give GA4 24-48 hours before trusting any report beyond Realtime."
 ---
 
-If you're setting up Google Analytics 4 for the first time, the biggest mistake isn't a missing snippet — it's skipping the decisions that are hard to undo later: how your property is structured, what counts as a conversion, and whether your data is clean from day one.
+Most people setting up GA4 for the first time don't mess up the snippet. They mess up the decisions that are hard to undo later: how the property is structured, what counts as a conversion, whether the data is clean from day one.
 
 ## 1. Create the property, not just the account
 
-A Google Analytics **account** can hold multiple **properties**. If this is a personal project, one account with one property is fine. If you're setting this up for an employer or client, create a dedicated property under their account — never bury a client's data inside your personal account.
+A Google Analytics **account** can hold multiple **properties**. If this is a personal project, one account with one property is fine. If you're setting this up for an employer or client, create a dedicated property under their account. Never bury a client's data inside your personal account.
 
 ## 2. Pick your data stream correctly
 
-For a blog, you'll add a **Web** data stream. GA4 will generate a Measurement ID (`G-XXXXXXX`) — this is what ties your site's traffic to this specific property. Keep this ID somewhere safe; you'll need it for the install and for connecting Search Console later.
+For a blog, you'll add a **Web** data stream. GA4 generates a Measurement ID (`G-XXXXXXX`), the thing that ties your site's traffic to this specific property. Keep it somewhere safe. You'll need it for the install and for connecting Search Console later.
 
 ## 3. Install it once, correctly
 
 There are three common ways to install GA4:
 
-- **gtag.js snippet** directly in your site's `<head>` — simplest for a small static site
-- **Google Tag Manager** — more setup up front, but lets you manage tags without redeploying code later
-- **Framework-native integration** (e.g., a Next.js GA4 component) — cleanest if you're already shipping code regularly
+- **gtag.js snippet** directly in your site's `<head>`, the simplest route for a small static site
+- **Google Tag Manager**, more setup up front, but it lets you manage tags without redeploying code later
+- **Framework-native integration** (a Next.js GA4 component, for example), the cleanest option if you're already shipping code regularly
 
-For a portfolio project like this blog, Google Tag Manager is worth the extra 20 minutes: it means your first AdSense tag, your first conversion pixel, and any future experiment doesn't require touching code again.
+For a portfolio project like this blog, Google Tag Manager is worth the extra 20 minutes. Your first AdSense tag, your first conversion pixel, any future experiment: none of it requires touching code again.
 
 ## 4. Define your key events before you need them
 
@@ -39,8 +39,8 @@ Mark these as **key events** (GA4's version of conversions) so your reports high
 
 ## 5. Don't trust day-one data
 
-GA4 takes 24–48 hours to fully populate standard reports. Use **Realtime** to confirm the install is firing, but don't make decisions off it. Give it a few days before you trust any trend.
+GA4 takes 24 to 48 hours to fully populate standard reports. Use **Realtime** to confirm the install is firing, but don't make decisions off it. Give it a few days before you trust any trend.
 
 ---
 
-This is article one of an ongoing series documenting the GA4 setup for this exact blog — real screenshots and real numbers will follow as traffic comes in. Once the property itself is right, the next layer is [the technical SEO and AEO work built on top of it](/blog/technical-seo-lessons-from-building-this-with-claude-code) — and why I instrumented Core Web Vitals and Consent Mode before the site had a single real visitor.
+This is article one of an ongoing series documenting the GA4 setup for this exact blog. Real screenshots and real numbers will follow as traffic comes in. Once the property itself is right, the next layer is [the technical SEO and AEO work built on top of it](/blog/technical-seo-lessons-from-building-this-with-claude-code), and why I instrumented Core Web Vitals and Consent Mode before the site had a single real visitor.
