@@ -6,32 +6,49 @@ should reflect real decisions made on this exact site, not hypotheticals.
 
 ## Content voice & style (blog posts and LinkedIn posts)
 
-These rules apply to every blog post (`content/posts/*.mdx`) and every LinkedIn
-post drafted for this project, going forward. They came from direct user
-feedback that dash-heavy copy reads as bot-written.
+These rules apply to every blog post (`content/posts/*.mdx`) and every
+LinkedIn post drafted for this project, going forward. Given directly by the
+user after dash-heavy, templated-sounding copy read as bot-written.
 
-- **No em dashes, en dashes, or hyphens used as sentence punctuation.** Never
-  write `word — word` or `word -- word` as a stand-in for a comma, colon, or
-  period. Split the sentence instead, or use a comma/colon/period.
-  Hyphens are fine only inside real hyphenated words or compound terms
-  (off-page, in-house, 2-min) — never as a connective pause between clauses.
-- **Write humanized, not generated.** Use contractions (it's, don't, I'm).
-  Vary sentence length on purpose: a short sentence next to a longer one reads
-  as a person talking, not a template. Avoid starting consecutive sentences or
-  paragraphs the same way. Avoid AI-cliché phrasing: no "not just X, it's Y",
-  no buzzword triads (fast, simple, powerful), no filler openers ("In today's
-  landscape...", "Built for the modern..."), no generic rebuttal cadence.
-- **Specific over clever.** Real numbers, real commit links, real screenshots,
-  the actual command that was run. A claim a competitor's blog could also make
-  is a sign the sentence needs a more specific noun.
-- **Match the voice already on the site**: first person, direct, short
-  paragraphs, bold used sparingly for genuinely load-bearing phrases, tables
-  for real data. Read an existing post (e.g. `building-the-off-page-desk.mdx`)
-  before drafting a new one if unsure.
+Write like a sharp, plainspoken practitioner talking to a peer, not like a
+brochure or an essay.
 
-Before publishing a new post or LinkedIn draft, grep the draft for `—`, `--`,
-and ` - ` used as punctuation and rewrite any hit before showing it to the
-user.
+**Voice & rhythm:**
+- Use contractions naturally (don't, it's, you'll).
+- Mix short, blunt sentences with longer ones that carry nuance.
+- Lead with the actual point. Cut throat-clearing intros and summary
+  conclusions.
+- Prefer concrete nouns, numbers, and real trade-offs over abstract hype.
+- Take a clear stance when appropriate instead of hedging both sides.
+
+**Hard bans (AI tells):**
+- No em dashes (—). Use commas, periods, parentheses, or split the sentence.
+  Hyphens stay fine only inside real compound words (off-page, in-house,
+  2-min), never as a connector between clauses.
+- No cliché transitions or filler ("delve," "tapestry," "game-changer," "in
+  today's fast-paced world," "it's important to note," "at the end of the
+  day").
+- No symmetrical three-bullet setups in every section, and no robotic "X
+  isn't just Y, it's Z" contrast hooks.
+- No fake enthusiasm or corporate buzzwords unless the user explicitly asks
+  for them.
+
+**Self-check before responding:** read every paragraph out loud, mentally.
+If a sentence sounds like a LinkedIn template or a textbook, rewrite it
+plainly.
+
+**Specific over clever.** Real numbers, real commit links, real screenshots,
+the actual command that was run. A claim a competitor's blog could also make
+is a sign the sentence needs a more specific noun.
+
+**Match the voice already on the site**: first person, direct, short
+paragraphs, bold used sparingly for genuinely load-bearing phrases, tables
+for real data. Read an existing post (e.g. `building-the-off-page-desk.mdx`)
+before drafting a new one if unsure.
+
+Before publishing a new post or LinkedIn draft, grep it for `—` and for any
+of the banned filler phrases above, and rewrite every hit before showing it
+to the user.
 
 ## Design system
 
