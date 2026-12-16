@@ -1,24 +1,24 @@
 ---
 title: "5 Claude Code Design Skills I Installed. I Only Needed One."
-description: "I installed five Claude Code skills to make this blog look designed instead of generated. One of them did the actual work — caught a missing focus ring, a stray outline: none, and a mobile overflow bug, with real before/after proof."
+description: "I installed five Claude Code skills to make this blog look designed instead of generated. One of them did the actual work: it caught a missing focus ring, a stray outline: none, and a mobile overflow bug, with real before/after proof."
 date: "2026-12-16"
 pillar: "analytics"
 tags: ["Claude Code", "design", "AEO", "case study"]
 coverImage: "/images/posts/hallmark-redesign/homepage-collage.png"
-tldr: "I installed five design-related Claude Code skills to fix this blog's generic, AI-generated feel: Hallmark, hairline, 21st, unslop, and the @astryxdesign/stylex npm packages. Only Hallmark actually did anything — it ran a real audit against this exact homepage and post template, caught the eyebrow-label/dot/arrow/tracked-caps tells that read as machine-made, and in the process found three real bugs: no visible keyboard focus anywhere, an inline outline: none on the newsletter input, and horizontal scroll on mobile from a non-wrapping nav. Before: 19 FAIL, 7 REFLEX findings on the homepage. After: 0 FAIL, 0 REFLEX, with every link, field, and heading verified intact. The other four tools installed cleanly (or in unslop's case, didn't install at all) and never got used this round. If you only run one command, run Hallmark's."
+tldr: "I installed five design-related Claude Code skills to fix this blog's generic, AI-generated feel: Hallmark, hairline, 21st, unslop, and the @astryxdesign/stylex npm packages. Only Hallmark actually did anything. It ran a real audit against this exact homepage and post template, caught the eyebrow-label/dot/arrow/tracked-caps tells that read as machine-made, and in the process found three real bugs: no visible keyboard focus anywhere, an inline outline: none on the newsletter input, and horizontal scroll on mobile from a non-wrapping nav. Before: 19 FAIL, 7 REFLEX findings on the homepage. After: 0 FAIL, 0 REFLEX, with every link, field, and heading verified intact. The other four tools installed cleanly (or in unslop's case, didn't install at all) and never got used this round. If you only run one command, run Hallmark's."
 ---
 
 Five Claude Code skills went into this blog's toolchain this week. One of them changed anything.
 
 ## The hook
 
-This is `insightconsole.in`'s homepage on December 16, 2026, before and after one Claude Code session with a design skill called Hallmark pointed at it — [commit `e9cd9be`](https://github.com/ananthananduri-hash/insight-console/commit/e9cd9beae1e5e1aa401cb3959b5c754a65f4e514):
+This is `insightconsole.in`'s homepage on December 16, 2026, before and after one Claude Code session with a design skill called Hallmark pointed at it. [See the exact commit.](https://github.com/ananthananduri-hash/insight-console/commit/e9cd9beae1e5e1aa401cb3959b5c754a65f4e514)
 
 ![Homepage before: a tracked-caps eyebrow label above the headline, a numbered "01 CALIBRATE FEED" label over the pillar cards, an arrow glued to the "Read the latest post" link](/images/posts/hallmark-redesign/homepage-before.png)
 
 ![Homepage after: the eyebrow is gone, the pillar section opens with a plain heading, the link reads "Read the latest post" with no arrow](/images/posts/hallmark-redesign/homepage-after.png)
 
-Nothing about the brand changed — same navy-and-amber console identity, same Fraunces/IBM Plex pairing, same corner-bracket panels. What's gone is the specific vocabulary that reads as machine-made: the eyebrow label, the tracked-caps text, the dot-joined meta string, the arrow glued to a link.
+Nothing about the brand changed. Same navy-and-amber console identity, same Fraunces/IBM Plex pairing, same corner-bracket panels. What's gone is the specific vocabulary that reads as machine-made: the eyebrow label, the tracked-caps text, the dot-joined meta string, the arrow glued to a link.
 
 ## All you need is Claude Code and a GitHub account
 
@@ -26,23 +26,23 @@ Every one of these five is a skill or plugin you add to Claude Code with one com
 
 ## The five
 
-**1. Hallmark** — `npx skills add nutlope/hallmark -g` — risk: Medium — **did the actual work.** Hallmark runs an audit against a real floor of rules (never waivable) and a softer set of "reflex" defaults a model falls into unless told otherwise. Pointed at this blog's homepage and post template, it flagged 19 FAIL and 7 REFLEX findings on the homepage alone — eyebrow labels, tracked-caps text, a middle-dot-joined meta string, an arrow glued to a link, and underneath all of that, three things that were just bugs: no element anywhere had a visible `:focus-visible` ring, the newsletter email input had an inline `outline: none` with nothing put back in its place, and the nav overflowed horizontally on a 375px screen because it had no `flex-wrap`. After the pass: 0 FAIL, 0 REFLEX, with a `--kept` check confirming all 13 links, the newsletter field, and all 11 headings survived untouched.
+**1. Hallmark.** `npx skills add nutlope/hallmark -g`. Risk: Medium. **This one did the actual work.** Hallmark runs an audit against a real floor of rules (never waivable) and a softer set of "reflex" defaults a model falls into unless told otherwise. Pointed at this blog's homepage and post template, it flagged 19 FAIL and 7 REFLEX findings on the homepage alone: eyebrow labels, tracked-caps text, a middle-dot-joined meta string, an arrow glued to a link. Underneath all of that were three things that were just bugs. No element anywhere had a visible `:focus-visible` ring. The newsletter email input had an inline `outline: none` with nothing put back in its place. The nav overflowed horizontally on a 375px screen because it had no `flex-wrap`. After the pass: 0 FAIL, 0 REFLEX, with a `--kept` check confirming all 13 links, the newsletter field, and all 11 headings survived untouched.
 
-**2. hairline-adopt / hairline-create** — `npx skills add lucasmarkes/hairline` — risk: Safe / Medium — installed, not used this round. These do isometric line-figure illustration. Neither target page needed a new illustration, so they sat unused — not a knock on the skill, just not this job.
+**2. hairline-adopt / hairline-create.** `npx skills add lucasmarkes/hairline`. Risk: Safe / Medium. Installed, not used this round. These do isometric line-figure illustration. Neither target page needed a new illustration, so they sat unused. Not a knock on the skill, just not this job.
 
-**3. 21st** — `npx @21st-dev/cli skills install --global` — installed, not used. It's a component search/generation skill (21k+ React/shadcn components). This pass was a polish — fix in place, keep the layout — not a "find me a new section" job, so I never reached for it.
+**3. 21st.** `npx @21st-dev/cli skills install --global`. Installed, not used. It's a component search and generation skill, with access to thousands of React and shadcn components. This pass was a polish: fix in place, keep the layout. Not a "find me a new section" job, so I never reached for it.
 
-**4. unslop** — `claude plugin install unslop --marketplace heydamir/unslop` — **failed outright.** The `claude` CLI binary wasn't on PATH in this environment, so the install never even ran. No workaround, no fallback — just a dead end worth naming instead of quietly deleting from the list.
+**4. unslop.** `claude plugin install unslop --marketplace heydamir/unslop`. **Failed outright.** The `claude` CLI binary wasn't on PATH in this environment, so the install never even ran. No workaround, no fallback. Just a dead end worth naming instead of quietly deleting from the list.
 
-**5. @astryxdesign/core, @astryxdesign/theme-neutral, @astryxdesign/cli, @stylexjs/stylex** — installed as npm packages in a scratch workspace, never touched. A CSS-in-JS design-system stack that never got wired into this project, because the fix this pass needed was tokens and markup changes in an existing Tailwind/CSS codebase, not a new styling system.
+**5. @astryxdesign/core, @astryxdesign/theme-neutral, @astryxdesign/cli, @stylexjs/stylex.** Installed as npm packages in a scratch workspace, never touched. A CSS-in-JS design-system stack that never got wired into this project, because the fix this pass needed was tokens and markup changes in an existing Tailwind and CSS codebase, not a new styling system.
 
 ## Why only one mattered
 
-The other four weren't wrong choices — they just didn't match the job. This pass was explicitly a *polish*: keep the console identity, keep the layout, fix what reads as generated. That's a narrow, specific task, and Hallmark is built for exactly that narrow task — it has a vocabulary for "this reads as AI-made" (eyebrows, tracked caps, dot-joined meta, glued arrows) that the others simply don't carry.
+The other four weren't wrong choices. They just didn't match the job. This pass was explicitly a *polish*: keep the console identity, keep the layout, fix what reads as generated. That's a narrow, specific task, and Hallmark is built for exactly that narrow task. It has a vocabulary for "this reads as AI-made" (eyebrows, tracked caps, dot-joined meta, glued arrows) that the others simply don't carry.
 
-The proof isn't the before/after screenshot on its own — it's what Hallmark's audit actually caught underneath the visual stuff. A missing focus ring and an `outline: none` with nothing restored aren't aesthetic nitpicks; they're an accessibility bug that would have shipped invisibly, because nothing about it looks wrong until someone tabs through the page with a keyboard. Same with the mobile overflow — invisible on a 1440px laptop screen, immediately real on a phone. The eyebrow labels and the tracked caps are what made the page *feel* generic. The focus ring and the overflow are what would have made it *broken* for someone, quietly, with nobody noticing until a user did.
+The proof isn't the before/after screenshot on its own. It's what Hallmark's audit actually caught underneath the visual stuff. A missing focus ring and an `outline: none` with nothing restored aren't aesthetic nitpicks. They're an accessibility bug that would have shipped invisibly, because nothing about it looks wrong until someone tabs through the page with a keyboard. Same with the mobile overflow: invisible on a 1440px laptop screen, immediately real on a phone. The eyebrow labels and the tracked caps are what made the page *feel* generic. The focus ring and the overflow are what would have made it *broken* for someone, quietly, with nobody noticing until a user did.
 
-That's the actual argument for running an audit tool instead of eyeballing a redesign: it doesn't just have taste, it has a checklist, and the checklist catches the stuff taste alone walks right past.
+That's the actual argument for running an audit tool instead of eyeballing a redesign. It doesn't just have taste. It has a checklist, and the checklist catches the stuff taste alone walks right past.
 
 ## If you only run one command
 

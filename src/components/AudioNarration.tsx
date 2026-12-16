@@ -28,9 +28,11 @@ function pickBestVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | n
 export default function AudioNarration({
   title,
   content,
+  plainText = false,
 }: {
   title: string;
   content: string;
+  plainText?: boolean;
 }) {
   const [status, setStatus] = useState<Status>("idle");
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
@@ -59,7 +61,8 @@ export default function AudioNarration({
   }, []);
 
   const buildUtterance = () => {
-    const text = `${title}. ${stripMarkdownForSpeech(content)}`;
+    const body = plainText ? content : stripMarkdownForSpeech(content);
+    const text = `${title}. ${body}`;
     const utterance = new SpeechSynthesisUtterance(text);
     if (voiceRef.current) utterance.voice = voiceRef.current;
     utterance.rate = 1.03;

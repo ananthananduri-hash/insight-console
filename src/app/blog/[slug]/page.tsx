@@ -134,12 +134,14 @@ export default async function BlogPost({
         <p style={{ marginTop: "16px", fontSize: "17px", lineHeight: 1.6, color: "var(--text-secondary)" }}>
           {post.description}
         </p>
-        <div className="mt-5">
-          <AudioNarration title={post.title} content={post.content} />
-        </div>
+        {!post.tldr && (
+          <div className="mt-5">
+            <AudioNarration title={post.title} content={post.content} />
+          </div>
+        )}
       </header>
       {post.tldr ? (
-        <ReadModeToggle tldr={post.tldr}>
+        <ReadModeToggle title={post.title} content={post.content} tldr={post.tldr}>
           <div className="hud-prose prose prose-invert max-w-[68ch] prose-headings:font-semibold">
             <MDXRemote
             source={post.content}
