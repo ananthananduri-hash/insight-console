@@ -13,12 +13,9 @@ export default function Header() {
   return (
     <header className="statusbar">
       <div className="statusbar-group">
-        <span>
-          <span className="dot" />
-          <Link href="/" style={{ fontFamily: "var(--font-display)", fontWeight: 600, letterSpacing: "0.04em" }}>
-            INSIGHT CONSOLE
-          </Link>
-        </span>
+        <Link href="/" style={{ fontFamily: "var(--font-display)", fontWeight: 600, letterSpacing: "0.04em" }}>
+          INSIGHT CONSOLE
+        </Link>
         <nav>
           {NAV.map((item) => (
             <Link key={item.href} href={item.href}>
@@ -29,7 +26,7 @@ export default function Header() {
       </div>
       <div className="statusbar-group">
         <span>
-          <span className="label">LOCAL&nbsp;</span>
+          <span className="label">local&nbsp;</span>
           <ConsoleClock />
         </span>
       </div>

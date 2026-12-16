@@ -42,20 +42,15 @@ export default function NewsletterForm({
     return (
       <div
         className={compact ? "" : "hud-panel px-7 py-8"}
-        style={{ fontFamily: "var(--font-mono)", fontSize: "13px", color: "var(--accent)" }}
+        style={{ fontFamily: "var(--font-mono)", fontSize: "14px", color: "var(--accent)" }}
       >
-        TRANSMISSION CONFIRMED &mdash; check your inbox to verify.
+        You&apos;re in &mdash; check your inbox to confirm.
       </div>
     );
   }
 
   return (
     <div className={compact ? "" : "hud-panel px-7 py-8"}>
-      {!compact && (
-        <div className="section-label mb-4">
-          <span className="n">{"//"}</span> SUBSCRIBE <span className="rule" />
-        </div>
-      )}
       <h3
         style={{
           fontFamily: "var(--font-display)",
@@ -89,29 +84,28 @@ export default function NewsletterForm({
           disabled={status === "loading"}
           style={{
             flex: 1,
+            minHeight: "44px",
             background: "var(--bg)",
-            border: "1px solid var(--border)",
+            border: "1px solid var(--text-tertiary)",
             borderRadius: "6px",
             padding: "10px 14px",
             color: "var(--text-primary)",
             fontFamily: "var(--font-mono)",
             fontSize: "13px",
-            outline: "none",
           }}
         />
         <button
           type="submit"
           disabled={status === "loading"}
           style={{
+            minHeight: "44px",
             background: "var(--accent-dim)",
             border: "1px solid var(--border-strong)",
             borderRadius: "6px",
             padding: "10px 20px",
             color: "var(--accent)",
             fontFamily: "var(--font-mono)",
-            fontSize: "12px",
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
+            fontSize: "13px",
             cursor: status === "loading" ? "default" : "pointer",
             opacity: status === "loading" ? 0.6 : 1,
           }}

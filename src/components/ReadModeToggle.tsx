@@ -20,15 +20,14 @@ export default function ReadModeToggle({
           border: "1px solid var(--border)",
           borderRadius: "999px",
           fontFamily: "var(--font-mono)",
-          fontSize: "11px",
-          letterSpacing: "0.06em",
-          textTransform: "uppercase",
+          fontSize: "13px",
         }}
       >
         <button
           onClick={() => setShowFull(true)}
-          className="px-3 py-1.5"
+          className="px-4"
           style={{
+            minHeight: "44px",
             borderRadius: "999px",
             color: showFull ? "var(--bg)" : "var(--text-secondary)",
             background: showFull ? "var(--accent)" : "transparent",
@@ -38,8 +37,9 @@ export default function ReadModeToggle({
         </button>
         <button
           onClick={() => setShowFull(false)}
-          className="px-3 py-1.5"
+          className="px-4"
           style={{
+            minHeight: "44px",
             borderRadius: "999px",
             color: !showFull ? "var(--bg)" : "var(--text-secondary)",
             background: !showFull ? "var(--accent)" : "transparent",

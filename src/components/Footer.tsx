@@ -5,9 +5,7 @@ export default function Footer() {
         className="mx-auto max-w-3xl px-6 py-6 flex flex-wrap justify-between gap-2"
         style={{
           fontFamily: "var(--font-mono)",
-          fontSize: "10px",
-          letterSpacing: "0.1em",
-          textTransform: "uppercase",
+          fontSize: "12px",
           color: "var(--text-tertiary)",
         }}
       >

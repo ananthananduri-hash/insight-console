@@ -10,9 +10,9 @@ import {
 import PostCard from "@/components/PostCard";
 
 const PILLAR_LABEL: Record<string, string> = {
-  analytics: "ANALYTICS",
-  career: "CAREER",
-  healthcare: "HEALTHCARE",
+  analytics: "Analytics",
+  career: "Career",
+  healthcare: "Healthcare",
 };
 
 export default function PersonalizedFeed({ posts }: { posts: PostMeta[] }) {
@@ -34,9 +34,17 @@ export default function PersonalizedFeed({ posts }: { posts: PostMeta[] }) {
 
   return (
     <section>
-      <div className="section-label mb-2">
-        <span className="n">02</span> DATA FEED <span className="rule" />
-      </div>
+      <h2
+        style={{
+          fontFamily: "var(--font-display)",
+          fontWeight: 600,
+          fontSize: "20px",
+          color: "var(--text-primary)",
+          margin: "0 0 4px",
+        }}
+      >
+        Latest posts
+      </h2>
 
       {hasPreference && picked.length > 0 && (
         <div className="mb-8">
@@ -44,10 +52,8 @@ export default function PersonalizedFeed({ posts }: { posts: PostMeta[] }) {
             className="mb-1 mt-4"
             style={{
               fontFamily: "var(--font-mono)",
-              fontSize: "10px",
-              letterSpacing: "0.1em",
+              fontSize: "12px",
               color: "var(--accent)",
-              textTransform: "uppercase",
             }}
           >
             Picked for you &middot; {PILLAR_LABEL[preference as string]}
@@ -67,10 +73,8 @@ export default function PersonalizedFeed({ posts }: { posts: PostMeta[] }) {
               className="mb-1 mt-4"
               style={{
                 fontFamily: "var(--font-mono)",
-                fontSize: "10px",
-                letterSpacing: "0.1em",
+                fontSize: "12px",
                 color: "var(--text-tertiary)",
-                textTransform: "uppercase",
               }}
             >
               More from Insight Console

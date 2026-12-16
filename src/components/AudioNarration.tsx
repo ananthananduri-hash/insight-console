@@ -97,14 +97,12 @@ export default function AudioNarration({
 
   return (
     <div
-      className="inline-flex items-center gap-3 px-3 py-1.5"
+      className="inline-flex items-center gap-3 px-4 py-2"
       style={{
         border: "1px solid var(--border)",
         borderRadius: "999px",
         fontFamily: "var(--font-mono)",
-        fontSize: "11px",
-        letterSpacing: "0.06em",
-        textTransform: "uppercase",
+        fontSize: "13px",
         color: "var(--text-secondary)",
       }}
     >

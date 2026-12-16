@@ -81,14 +81,12 @@ export default async function BlogPost({
         </div>
       )}
 
-      <header className="mb-10">
+      <header className="mb-8">
         <div
           className="mb-3 flex items-center gap-3"
           style={{
             fontFamily: "var(--font-mono)",
-            fontSize: "11px",
-            letterSpacing: "0.08em",
-            textTransform: "uppercase",
+            fontSize: "12px",
             color: "var(--text-tertiary)",
           }}
         >
@@ -124,7 +122,7 @@ export default async function BlogPost({
       </header>
       {post.tldr ? (
         <ReadModeToggle tldr={post.tldr}>
-          <div className="hud-prose prose prose-invert max-w-none prose-headings:font-semibold prose-headings:tracking-tight">
+          <div className="hud-prose prose prose-invert max-w-[68ch] prose-headings:font-semibold">
             <MDXRemote
             source={post.content}
             options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
@@ -132,7 +130,7 @@ export default async function BlogPost({
           </div>
         </ReadModeToggle>
       ) : (
-        <div className="hud-prose prose prose-invert max-w-none prose-headings:font-semibold prose-headings:tracking-tight">
+        <div className="hud-prose prose prose-invert max-w-[68ch] prose-headings:font-semibold">
           <MDXRemote
             source={post.content}
             options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}

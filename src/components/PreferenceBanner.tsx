@@ -8,24 +8,21 @@ import {
   type StoredPreference,
 } from "@/lib/preference";
 
-const OPTIONS: { pillar: Pillar; label: string; idx: string; blurb: string }[] = [
+const OPTIONS: { pillar: Pillar; label: string; blurb: string }[] = [
   {
     pillar: "analytics",
     label: "Marketing Analytics",
-    idx: "MODULE // ANALYTICS",
-    blurb: "GA4 setup, dashboards, attribution — built in public on this exact site.",
+    blurb: "GA4, dashboards, attribution — built in public.",
   },
   {
     pillar: "career",
     label: "Career & Job Search",
-    idx: "MODULE // CAREER",
-    blurb: "Unfiltered notes from an active search in marketing analytics.",
+    blurb: "Notes from an active analytics job search.",
   },
   {
     pillar: "healthcare",
     label: "Healthcare Analytics",
-    idx: "MODULE // HEALTHCARE",
-    blurb: "Marketing analytics applied to healthcare — the niche most blogs skip.",
+    blurb: "The niche most marketing blogs skip.",
   },
 ];
 
@@ -49,10 +46,18 @@ export default function PreferenceBanner() {
   if (!loaded) return null;
 
   return (
-    <section className="mb-12">
-      <div className="section-label mb-4">
-        <span className="n">01</span> CALIBRATE FEED <span className="rule" />
-      </div>
+    <section>
+      <h2
+        style={{
+          fontFamily: "var(--font-display)",
+          fontWeight: 600,
+          fontSize: "20px",
+          color: "var(--text-primary)",
+          margin: "0 0 16px",
+        }}
+      >
+        Pick what you&apos;re here for
+      </h2>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {OPTIONS.map((opt) => (
           <button
@@ -60,7 +65,6 @@ export default function PreferenceBanner() {
             className={`pillar-btn${preference === opt.pillar ? " active" : ""}`}
             onClick={() => choose(opt.pillar)}
           >
-            <div className="idx">{opt.idx}</div>
             <h3>{opt.label}</h3>
             <p>{opt.blurb}</p>
           </button>
