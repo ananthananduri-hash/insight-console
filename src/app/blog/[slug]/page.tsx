@@ -30,6 +30,15 @@ export async function generateMetadata({
         description: post.description,
         type: "article",
         publishedTime: post.date,
+        images: post.coverImage
+          ? [{ url: post.coverImage, width: 1200, height: 630 }]
+          : undefined,
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: post.title,
+        description: post.description,
+        images: post.coverImage ? [post.coverImage] : undefined,
       },
     };
   } catch {
@@ -79,6 +88,15 @@ export default async function BlogPost({
         <div className="mb-10">
           <DividingCellScene />
         </div>
+      )}
+      {!post.heroVisual && post.coverImage && (
+        // eslint-disable-next-line @next/next/no-img-element -- static public asset, not a next/image candidate here
+        <img
+          src={post.coverImage}
+          alt=""
+          className="mb-10 w-full rounded-lg"
+          style={{ border: "1px solid var(--border)" }}
+        />
       )}
 
       <header className="mb-8">

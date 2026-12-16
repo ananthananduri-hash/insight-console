@@ -19,6 +19,7 @@ export type PostMeta = {
   readingTime: string;
   heroVisual?: HeroVisual;
   tldr?: string;
+  coverImage?: string;
 };
 
 export type Post = PostMeta & {
@@ -48,6 +49,7 @@ export function getPostBySlug(slug: string): Post {
     readingTime: readingTime(content).text,
     heroVisual: data.heroVisual,
     tldr: data.tldr,
+    coverImage: data.coverImage,
     content,
   };
 }
