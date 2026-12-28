@@ -109,7 +109,7 @@ export default function OffPageDeskPage() {
       </div>
 
       <div
-        className="hud-prose prose prose-invert max-w-none prose-headings:font-semibold prose-headings:tracking-tight"
+        className="hud-prose prose max-w-none prose-headings:font-semibold prose-headings:tracking-tight"
         style={{ maxWidth: "65ch" }}
       >
         <p>

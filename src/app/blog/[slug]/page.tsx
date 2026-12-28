@@ -142,7 +142,7 @@ export default async function BlogPost({
       </header>
       {post.tldr ? (
         <ReadModeToggle title={post.title} content={post.content} tldr={post.tldr}>
-          <div className="hud-prose prose prose-invert max-w-[68ch] prose-headings:font-semibold">
+          <div className="hud-prose prose max-w-[68ch] prose-headings:font-semibold">
             <MDXRemote
             source={post.content}
             options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
@@ -150,7 +150,7 @@ export default async function BlogPost({
           </div>
         </ReadModeToggle>
       ) : (
-        <div className="hud-prose prose prose-invert max-w-[68ch] prose-headings:font-semibold">
+        <div className="hud-prose prose max-w-[68ch] prose-headings:font-semibold">
           <MDXRemote
             source={post.content}
             options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}

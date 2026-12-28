@@ -44,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`h-full antialiased ${fraunces.variable} ${plexMono.variable} ${plexSans.variable}`}
-      data-theme="dark"
+      data-theme="light"
     >
       <body className="min-h-full flex flex-col">
         <Suspense fallback={null}>
