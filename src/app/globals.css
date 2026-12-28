@@ -462,3 +462,5 @@ a { color: inherit; }
   .bench-card, .btn, .topic-filter button, .faq summary::after { transition: none; }
   .bench-card:hover { transform: none; }
 }
+.home-section .hud-prose p { margin: 0 0 18px; line-height: 1.75; font-size: 17px; }
+.home-section .hud-prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
