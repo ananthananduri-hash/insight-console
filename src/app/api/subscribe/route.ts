@@ -62,16 +62,50 @@ export async function POST(request: Request) {
     );
   }
 
-  // Planner signups also get a tag, so the monthly reset kit can go to them
-  // alone. Skipped quietly until KIT_PLANNER_TAG_ID is set in Vercel.
-  const plannerTagId = process.env.KIT_PLANNER_TAG_ID;
-  if (source === "kite-planner-2027" && plannerTagId) {
-    await fetch(`https://api.kit.com/v4/tags/${plannerTagId}/subscribers`, {
-      method: "POST",
-      headers,
-      body: JSON.stringify({ email_address: email }),
-    }).catch(() => null);
+  // Planner signups also get the "Kite Planner" tag, so the monthly reset kit
+  // can go to them alone. KIT_PLANNER_TAG_ID wins if it's set; otherwise the
+  // tag is found by name through the same Kit API key.
+  if (source === "kite-planner-2027") {
+    const tagId = process.env.KIT_PLANNER_TAG_ID ?? (await findPlannerTagId(headers));
+    if (!tagId) {
+      console.warn("Kite Planner tag not found in Kit; signup kept without the tag.");
+    } else {
+      const tagRes = await fetch(`https://api.kit.com/v4/tags/${tagId}/subscribers`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ email_address: email }),
+      }).catch(() => null);
+      if (!tagRes?.ok) console.warn(`Kite Planner tag ${tagId} could not be added (status ${tagRes?.status ?? "network"}).`);
+    }
   }
 
   return NextResponse.json({ ok: true });
+}
+
+// Cached for the life of the server instance, so the lookup runs about once.
+let plannerTagId: string | null = null;
+
+async function findPlannerTagId(headers: Record<string, string>): Promise<string | null> {
+  if (plannerTagId) return plannerTagId;
+  type Tag = { id: number | string; name: string };
+  const tags: Tag[] = [];
+  let after: string | null = null;
+  for (let page = 0; page < 20; page++) {
+    const url = new URL("https://api.kit.com/v4/tags");
+    url.searchParams.set("per_page", "1000");
+    if (after) url.searchParams.set("after", after);
+    const res = await fetch(url, { headers }).catch(() => null);
+    if (!res?.ok) break;
+    const data = await res.json().catch(() => null);
+    tags.push(...((data?.tags as Tag[] | undefined) ?? []));
+    if (!data?.pagination?.has_next_page) break;
+    after = data.pagination.end_cursor ?? null;
+    if (!after) break;
+  }
+  const norm = (n: string) => n.trim().toLowerCase();
+  const match =
+    tags.find((t) => norm(t.name) === "kite planner") ??
+    tags.find((t) => norm(t.name).startsWith("kite planner"));
+  plannerTagId = match ? String(match.id) : null;
+  return plannerTagId;
 }
