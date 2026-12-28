@@ -4,6 +4,15 @@
 <meta name="claude:search" content="A free, customisable 2027 life planner where each finished habit flies a kite over a lake. It has a day split into morning, afternoon, evening and night, four twelve-week cycles, a wheel of life, goals, buckets, money, books, a watchlist, a journal with a quick mood button, weekly meal prep with shopping lists, daily activity rings, a workout plan with Strava or Garmin import, a medicine cabinet with refill reminders and an optional cycle log. Warm or cool pastel colours. Entries stay in each person's own browser. Also called a digital planner, habit tracker or life dashboard template.">
 <meta name="description" content="A free 2027 planner with four 12-week cycles, a habit tracker where kites fly, a wheel of life and a watchlist. Your entries stay in your browser.">
 <link rel="canonical" href="https://insightconsole.in/kite-planner-2027">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e9e0f8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Kite Planner">
+<meta name="application-name" content="Kite Planner">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light;--gold:#e3f0fb;--ink:#332b4d;--pet:#5f4d99;--on:#fff;--bg:#fff;--soft:#f3eefb;--line:#e4dcf0;--mute:#665f80;--bloom:#f9c6d8;--hol:#cc5f8a;--day:#8fa5cf;--blue:#dcecfb;--blue2:#bcdaf5;--pink:#fce4ed;--lil:#e9e0f8;--page:#fbf7fd;--serif:Fraunces,Georgia,serif}
@@ -204,7 +213,7 @@ main{padding:14px 16px 56px;max-width:1180px;margin:auto}#bar{display:flex;gap:1
 <div class="g2"><div class="card"><h2>Your six buckets</h2><div id="bset" style="display:grid;gap:8px;margin-top:12px"></div></div>
 <div class="card"><h2>A weekday</h2><p class="mute">One block a line, starting with the time in 24-hour form.</p><textarea id="me-rows" rows="11" aria-label="Your weekday" style="margin-top:12px" maxlength="2000"></textarea><p class="mute" id="rowmsg" role="status"></p></div></div>
 <div class="card"><h2>Backup</h2><p class="mute">Copy your backup and keep it in your notes. Paste it here to restore it, or to move to another device.</p><div class="row" style="margin-top:12px"><button id="bcopy" class="go">Copy my backup</button><button id="brest">Restore from the box</button><button id="bwipe">Start over</button></div><textarea id="bbox" rows="3" aria-label="Backup text" placeholder="Paste a backup here" style="margin-top:12px"></textarea><p class="mute" id="bkmsg" role="status"></p></div></section>
-<footer class="mute" style="text-align:center;margin-top:28px">Made with Claude by Anantha, <a href="https://insightconsole.in" style="color:var(--pet)">insightconsole.in</a></footer>
+<footer class="mute" style="text-align:center;margin-top:28px">Made with Claude by Anantha, <a href="https://insightconsole.in" style="color:var(--pet)">insightconsole.in</a><br><button type="button" id="a2hs-open" style="background:none;min-height:44px;color:var(--pet);text-decoration:underline;font-weight:600;padding:8px">Add to Home Screen</button></footer>
 </main>
 
 <script>{
@@ -515,4 +524,43 @@ const boot=async()=>{try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch{}read
 const h=window.claude?.hot;h?.snapshot?.(()=>({sel,t:$('newtask').value,n:$('note').value}));
 const start=d=>{if(d?.sel){sel=d.sel;$('newtask').value=d.t||''}breaks();bframe();all();show(location.hash.slice(1)||'today',true);boot().then(()=>{});};
 h?.ready?h.ready(start):start(h?.data);
-}</script></body></html>
+}</script>
+<style>
+#a2hs{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;max-width:520px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px 18px;box-shadow:0 10px 30px #3a2d6a26;display:grid;gap:10px}
+#a2hs[hidden]{display:none}#a2hs h3{font-size:19px}#a2hs ol{margin:0;padding-left:20px;display:grid;gap:4px}#a2hs .row{justify-content:flex-end}
+#a2hs svg{width:18px;height:18px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(display-mode:standalone){#a2hs,#a2hs-open{display:none!important}}
+</style>
+<div id="a2hs" role="dialog" aria-labelledby="a2hs-t" hidden>
+<h3 id="a2hs-t">Put Kite Planner on your Home Screen</h3>
+<div id="a2hs-body"></div>
+<div class="row"><button type="button" id="a2hs-no">Not now</button><button type="button" id="a2hs-go" class="go" hidden>Install</button></div>
+</div>
+<script>
+(()=>{
+const K='kiteplanner27-a2hs',box=document.getElementById('a2hs'),body=document.getElementById('a2hs-body'),go=document.getElementById('a2hs-go');
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const share='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+let deferred=null;
+const hasEntries=()=>{try{const v=localStorage.getItem('kiteplanner27');return !!v&&v.length>20}catch{return false}};
+const iosSteps=()=>'<ol><li>Open this page in Safari.</li><li>Tap Share '+share+'. If you don\'t see it, tap the three dots by the address bar first.</li><li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>'+(hasEntries()?'<p class="mute">The Home Screen app keeps its own copy of your entries. Before you add it, open Setup, tap Copy my backup, then restore it inside the new app.</p>':'');
+const otherSteps=()=>'<ol><li>Open this page in Chrome.</li><li>Tap the menu (three dots) at the top right.</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li></ol>';
+const open=force=>{
+ if(standalone)return;
+ if(!force){try{if(localStorage.getItem(K))return}catch{}}
+ if(deferred){body.innerHTML='<p>It opens like an app, works without a connection, and your entries stay on this device.</p>';go.hidden=false}
+ else{body.innerHTML=ios?iosSteps():otherSteps();go.hidden=true}
+ box.hidden=false};
+const close=()=>{box.hidden=true;try{localStorage.setItem(K,'1')}catch{}};
+document.getElementById('a2hs-no').onclick=close;
+document.getElementById('a2hs-open').onclick=()=>open(true);
+go.onclick=async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch{}deferred=null;close()};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;setTimeout(()=>open(false),3000)});
+addEventListener('appinstalled',()=>{deferred=null;box.hidden=true;try{localStorage.setItem(K,'1')}catch{}});
+if(ios&&!standalone)setTimeout(()=>open(false),5000);
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
+ addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+})();
+</script>
+</body></html>

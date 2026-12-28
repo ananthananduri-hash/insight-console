@@ -22,7 +22,7 @@ export async function generateMetadata({
   try {
     const post = getPostBySlug(slug);
     return {
-      title: post.title,
+      title: post.seoTitle ?? post.title,
       description: post.description,
       alternates: { canonical: `/blog/${post.slug}` },
       openGraph: {

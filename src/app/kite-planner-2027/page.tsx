@@ -119,7 +119,7 @@ const FAQ = [
   },
   {
     q: "Does it work on a phone?",
-    a: "Yes. It works in any modern browser on a phone, tablet or computer.",
+    a: "Yes. It works in any modern browser on a phone, tablet or computer, and you can add it to your iPhone or Android Home Screen so it opens like an app, even offline.",
   },
   {
     q: "How did you build it?",
@@ -296,6 +296,13 @@ export default function KitePlannerPage() {
             blog
           </Link>{" "}
           is where they go.
+        </p>
+        <p style={{ margin: "14px 0 0" }}>
+          The full story, and how to add the planner to your iPhone or Android Home Screen, is in{" "}
+          <Link href="/blog/kite-planner-2027-home-screen-app" style={{ textDecoration: "underline", textDecorationColor: "var(--border-strong)" }}>
+            how I built Kite Planner 2027
+          </Link>
+          .
         </p>
       </div>
 
