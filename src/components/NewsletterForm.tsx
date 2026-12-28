@@ -6,8 +6,16 @@ type Status = "idle" | "loading" | "success" | "error";
 
 export default function NewsletterForm({
   compact = false,
+  source,
+  heading = "Get my next notebook entry by email",
+  body = "When I publish something new, I send it to you with one line on why it matters. Nothing else.",
+  buttonLabel = "Subscribe",
 }: {
   compact?: boolean;
+  source?: string;
+  heading?: string;
+  body?: string;
+  buttonLabel?: string;
 }) {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<Status>("idle");
@@ -21,7 +29,7 @@ export default function NewsletterForm({
       const res = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify(source ? { email, source } : { email }),
       });
       const data = await res.json();
       if (!res.ok) {
@@ -31,7 +39,7 @@ export default function NewsletterForm({
       }
       setStatus("success");
       setEmail("");
-      window.gtag?.("event", "newsletter_signup");
+      window.gtag?.("event", "newsletter_signup", source ? { source } : undefined);
     } catch {
       setStatus("error");
       setMessage("That didn't go through. Please try again.");
@@ -60,7 +68,7 @@ export default function NewsletterForm({
           margin: compact ? "0 0 6px" : "0 0 10px",
         }}
       >
-        Get my next notebook entry by email
+        {heading}
       </h3>
       <p
         style={{
@@ -71,8 +79,7 @@ export default function NewsletterForm({
           maxWidth: "48ch",
         }}
       >
-        When I publish something new, I send it to you with one line on why
-        it matters. Nothing else.
+        {body}
       </p>
       <form onSubmit={submit} className="flex flex-col sm:flex-row gap-2">
         <input
@@ -111,7 +118,7 @@ export default function NewsletterForm({
             opacity: status === "loading" ? 0.6 : 1,
           }}
         >
-          {status === "loading" ? "Sending..." : "Subscribe"}
+          {status === "loading" ? "Sending..." : buttonLabel}
         </button>
       </form>
       {status === "error" && (

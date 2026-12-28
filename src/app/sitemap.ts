@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/blog`, lastModified: new Date() },
     { url: `${SITE_URL}/about` },
     { url: `${SITE_URL}/off-page-desk` },
+    { url: `${SITE_URL}/kite-planner-2027` },
     ...posts,
   ];
 }
