@@ -263,6 +263,32 @@ export default function Home() {
           </p>
         </section>
 
+        <section className="home-section" aria-labelledby="planner">
+          <div className="hud-panel planner-panel">
+            <div>
+              <h2 id="planner" className="home-h2">
+                A free 2027 planner I built with Claude
+              </h2>
+              <p>
+                Finish a habit and a kite flies over the lake. It has four 12-week cycles, a weekly
+                score, a wheel of life, a low-energy day button and a watchlist. It&apos;s free, and
+                your entries stay in your own browser.
+              </p>
+              <Link href="/kite-planner-2027" className="btn btn-solid">
+                Get the free planner
+              </Link>
+            </div>
+            <Image
+              src="/images/kite-planner/kites-flying.webp"
+              alt="Kite Planner 2027 with three kites flying over a lake after three habits were ticked"
+              width={1116}
+              height={452}
+              sizes="(max-width: 760px) 100vw, 45vw"
+              style={{ width: "100%", height: "auto", borderRadius: "10px", border: "1px solid var(--border)" }}
+            />
+          </div>
+        </section>
+
         <section className="home-section" aria-labelledby="desk">
           <div className="hud-panel desk-panel">
             <h2 id="desk" className="home-h2">

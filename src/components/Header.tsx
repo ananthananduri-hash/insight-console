@@ -3,6 +3,7 @@ import Link from "next/link";
 const NAV = [
   { href: "/blog", label: "Writing" },
   { href: "/off-page-desk", label: "Off-Page Desk" },
+  { href: "/kite-planner-2027", label: "Free 2027 Planner" },
   { href: "/#work", label: "Work with me" },
   { href: "/about", label: "About" },
 ];

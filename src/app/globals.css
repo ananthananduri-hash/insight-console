@@ -435,6 +435,9 @@ a { color: inherit; }
 .topic-filter button.active { background: var(--accent-dim); border-color: var(--accent); color: var(--text-primary); }
 
 .desk-panel { padding: 32px; }
+.planner-panel { padding: 32px; display: grid; gap: 28px; align-items: center; }
+.planner-panel p { color: var(--text-secondary); line-height: 1.7; max-width: 60ch; margin: 0 0 24px; }
+@media (min-width: 860px) { .planner-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); } }
 .desk-panel p { color: var(--text-secondary); line-height: 1.7; max-width: 65ch; margin: 0 0 24px; }
 
 .work-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; }
