@@ -30,12 +30,13 @@ const plexSans = IBM_Plex_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://insightconsole.in"),
   title: {
     default: "Insight Console",
     template: "%s | Insight Console",
   },
   description:
-    "Marketing analytics tutorials, career notes from a job search in analytics, and healthcare marketing analytics — written in public.",
+    "SEO, AEO and GA4 notes from a former pharma scientist, written from real work on this site and for clients.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

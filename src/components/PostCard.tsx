@@ -22,7 +22,7 @@ export default function PostCard({ post }: { post: PostMeta }) {
           {post.readingTime}
         </span>
       </div>
-      <h4>{post.title}</h4>
+      <h3>{post.title}</h3>
       <p>{post.description}</p>
     </Link>
   );

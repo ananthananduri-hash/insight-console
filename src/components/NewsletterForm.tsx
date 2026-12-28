@@ -34,7 +34,7 @@ export default function NewsletterForm({
       window.gtag?.("event", "newsletter_signup");
     } catch {
       setStatus("error");
-      setMessage("Network error — try again.");
+      setMessage("That didn't go through. Please try again.");
     }
   };
 
@@ -44,7 +44,7 @@ export default function NewsletterForm({
         className={compact ? "" : "hud-panel px-7 py-8"}
         style={{ fontFamily: "var(--font-mono)", fontSize: "14px", color: "var(--accent)" }}
       >
-        You&apos;re in &mdash; check your inbox to confirm.
+        You&apos;re in. Check your inbox to confirm.
       </div>
     );
   }
@@ -60,7 +60,7 @@ export default function NewsletterForm({
           margin: compact ? "0 0 6px" : "0 0 10px",
         }}
       >
-        Join the dispatch
+        Get my next notebook entry by email
       </h3>
       <p
         style={{
@@ -71,14 +71,15 @@ export default function NewsletterForm({
           maxWidth: "48ch",
         }}
       >
-        New GA4 breakdowns, career notes, and healthcare-analytics posts —
-        straight to your inbox, no spam.
+        When I publish something new, I send it to you with one line on why
+        it matters. Nothing else.
       </p>
       <form onSubmit={submit} className="flex flex-col sm:flex-row gap-2">
         <input
           type="email"
           required
-          placeholder="you@email.com"
+          placeholder="you@example.com"
+          aria-label="Your email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           disabled={status === "loading"}

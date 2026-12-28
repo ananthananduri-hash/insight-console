@@ -1,11 +1,9 @@
 import Link from "next/link";
-import ConsoleClock from "@/components/ConsoleClock";
 
 const NAV = [
-  { href: "/blog", label: "All Posts" },
-  { href: "/blog?pillar=analytics", label: "Analytics" },
-  { href: "/blog?pillar=career", label: "Career" },
-  { href: "/blog?pillar=healthcare", label: "Healthcare" },
+  { href: "/blog", label: "Writing" },
+  { href: "/off-page-desk", label: "Off-Page Desk" },
+  { href: "/#work", label: "Work with me" },
   { href: "/about", label: "About" },
 ];
 
@@ -14,7 +12,7 @@ export default function Header() {
     <header className="statusbar">
       <div className="statusbar-group">
         <Link href="/" style={{ fontFamily: "var(--font-display)", fontWeight: 600, letterSpacing: "0.04em" }}>
-          INSIGHT CONSOLE
+          Insight Console
         </Link>
         <nav>
           {NAV.map((item) => (
@@ -23,12 +21,6 @@ export default function Header() {
             </Link>
           ))}
         </nav>
-      </div>
-      <div className="statusbar-group">
-        <span>
-          <span className="label">local&nbsp;</span>
-          <ConsoleClock />
-        </span>
       </div>
     </header>
   );

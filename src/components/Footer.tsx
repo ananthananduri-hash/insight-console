@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Footer() {
   return (
     <footer className="mt-auto border-t border-[color:var(--border)]">
@@ -9,8 +11,14 @@ export default function Footer() {
           color: "var(--text-tertiary)",
         }}
       >
-        <span>Insight Console &mdash; analytics, career, healthcare</span>
-        <span>Built with Next.js</span>
+        <span>Insight Console, written by Anantha Nanduri</span>
+        <span style={{ display: "flex", gap: "18px", flexWrap: "wrap" }}>
+          <Link href="/about">About</Link>
+          <Link href="/off-page-desk">Off-Page Desk</Link>
+          <a href="https://www.linkedin.com/in/ananthananduri/" rel="noopener">
+            LinkedIn
+          </a>
+        </span>
       </div>
     </footer>
   );
