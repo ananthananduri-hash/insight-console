@@ -88,6 +88,12 @@ const ALSO = [
   "Twelve books for the year, one a month",
   "A daily journal and a Sunday review",
   "A year view that blooms like a flower as your days fill in",
+  "Daily rings for movement minutes, this week's workouts and habits",
+  "A weekly meal prep plan with cook-ahead and shopping lists",
+  "A workout plan you can add to your phone calendar, or fill in from a Strava or Garmin export",
+  "A medicine cabinet with dose ticks, refill alerts and phone calendar reminders",
+  "An optional cycle log that stays off until you turn it on",
+  "A quick mood button and top news on the topics you pick",
 ];
 
 const FAQ = [
@@ -97,7 +103,15 @@ const FAQ = [
   },
   {
     q: "Where are my entries saved?",
-    a: "Only in your own browser, on your device. Nobody else can see them, including me. Use the same browser each time, and use the backup button in Setup to move your planner to another device.",
+    a: "Only in your own browser, on your device. Nobody else can see them, including me. The one exception is the news card: to fetch headlines, it sends only the topics you pick to insightconsole.in. Use the same browser each time, and use the backup button in Setup to move your planner to another device.",
+  },
+  {
+    q: "Is my health data private?",
+    a: "Yes. Your medicines, cycle log, moods and workouts stay in your browser and are never sent to me, my newsletter or any fitness app. The medicine cabinet and cycle log are simple logs, not medical advice, so follow your doctor's or pharmacist's directions.",
+  },
+  {
+    q: "Can it connect to my smartwatch?",
+    a: "Not directly, because watches don't share data with web pages. You can load a workout export from Strava or Garmin, and each day's minutes fill in. The file is read in your browser and never uploaded.",
   },
   {
     q: "What is a 12-week cycle?",
