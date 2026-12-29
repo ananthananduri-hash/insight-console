@@ -4,7 +4,7 @@ import Link from "next/link";
 import { getAllPosts } from "@/lib/posts";
 import TopicFilter from "@/components/TopicFilter";
 import NewsletterForm from "@/components/NewsletterForm";
-import headshot from "../../public/images/headshot.jpg";
+import sidePhoto from "../../public/images/anantha-side.jpg";
 
 const SITE_URL = "https://insightconsole.in";
 const LINKEDIN = "https://www.linkedin.com/in/ananthananduri/";
@@ -172,14 +172,13 @@ export default function Home() {
       <section className="home-hero">
         <div className="home-hero-photo">
           <Image
-            src={headshot}
+            src={sidePhoto}
             alt="Anantha Nanduri"
             fill
             priority
             placeholder="blur"
             sizes="(max-width: 760px) 88px, (max-width: 980px) 160px, 200px"
-            className="grayscale-media"
-            style={{ objectFit: "cover", objectPosition: "center 18%" }}
+            style={{ objectFit: "cover", objectPosition: "center 30%" }}
           />
         </div>
         <div className="home-hero-content">
