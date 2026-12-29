@@ -8,6 +8,14 @@ import sidePhoto from "../../public/images/anantha-side.jpg";
 
 const SITE_URL = "https://insightconsole.in";
 const LINKEDIN = "https://www.linkedin.com/in/ananthananduri/";
+const GA_CERT_URL = "https://skillshop.credential.net/655a686a-7255-4111-bc34-a1e544ec0528";
+const PAGESPEED_URL = "https://pagespeed.web.dev/analysis?url=https%3A%2F%2Finsightconsole.in%2F";
+
+// Lab scores from PageSpeed Insights (Lighthouse 13.9) for this homepage.
+// Update both numbers and the date together when the test is re-run.
+const SPEED = { mobile: 98, desktop: 99, tested: "2026-12-29", testedLabel: "29 Dec 2026" };
+
+const SKILLS = ["AEO and GEO", "Technical SEO", "GA4", "Link building", "Digital PR", "Content for B2B tech"];
 
 const TITLE = "SEO and AEO Notes from a Pharma Scientist | Insight Console";
 const DESCRIPTION =
@@ -125,6 +133,15 @@ export default function Home() {
           "Pharmaceutical R&D",
         ],
         sameAs: [LINKEDIN],
+        hasCredential: {
+          "@type": "EducationalOccupationalCredential",
+          name: "Google Analytics Certification (2026)",
+          credentialCategory: "certification",
+          url: GA_CERT_URL,
+          recognizedBy: { "@type": "Organization", name: "Google" },
+          dateCreated: "2026-12-02",
+          validFor: "P1Y",
+        },
       },
       {
         "@type": "Blog",
@@ -198,6 +215,59 @@ export default function Home() {
             <a href="#work" className="btn btn-outline">
               Work with me
             </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="proof-strip" aria-label="Certification, site speed and skills">
+        <div className="proof-inner">
+          <a href={GA_CERT_URL} className="proof-card" target="_blank" rel="noopener">
+            <Image
+              src="/images/badges/google-analytics-certification-2026.webp"
+              alt="Google Analytics Certified badge"
+              width={64}
+              height={64}
+              className="proof-badge"
+            />
+            <span className="proof-text">
+              <strong>Google Analytics Certified</strong>
+              <span>Issued by Google Skillshop, December 2026</span>
+              <span className="proof-link">Verify my certificate</span>
+            </span>
+          </a>
+
+          <a href={PAGESPEED_URL} className="proof-card" target="_blank" rel="noopener">
+            <span className="speed-ring" aria-hidden="true">
+              <svg viewBox="0 0 36 36" width="64" height="64">
+                <circle cx="18" cy="18" r="15.5" className="speed-track" />
+                <circle
+                  cx="18"
+                  cy="18"
+                  r="15.5"
+                  className="speed-arc"
+                  strokeDasharray={`${(SPEED.mobile / 100) * 97.4} 97.4`}
+                />
+              </svg>
+              <span className="speed-num">{SPEED.mobile}</span>
+            </span>
+            <span className="proof-text">
+              <strong>
+                PageSpeed {SPEED.mobile} on mobile, {SPEED.desktop} on desktop
+              </strong>
+              <span>
+                This page, tested on <time dateTime={SPEED.tested}>{SPEED.testedLabel}</time>
+              </span>
+              <span className="proof-link">Run the test yourself</span>
+            </span>
+          </a>
+
+          <div className="proof-skills">
+            <strong>What I work on</strong>
+            <ul>
+              {SKILLS.map((skill) => (
+                <li key={skill}>{skill}</li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
