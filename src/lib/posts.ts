@@ -21,6 +21,7 @@ export type PostMeta = {
   tldr?: string;
   coverImage?: string;
   seoTitle?: string;
+  ogImage?: string;
 };
 
 export type Post = PostMeta & {
@@ -52,6 +53,7 @@ export function getPostBySlug(slug: string): Post {
     tldr: data.tldr,
     coverImage: data.coverImage,
     seoTitle: data.seoTitle,
+    ogImage: data.ogImage,
     content,
   };
 }

@@ -317,6 +317,23 @@ export default function Home() {
             <a href={LINKEDIN} className="btn btn-solid" rel="noopener">
               Ask me for a free AI-visibility check
             </a>
+            <figure className="work-quote">
+              <h3>Landing pages for two SAP products</h3>
+              <blockquote>
+                <p>
+                  &ldquo;What I particularly appreciated was her ability to improve the structure,
+                  performance and SEO of the pages while retaining our original messaging. She
+                  explained her recommendations clearly, sought our approval at every stage and
+                  provided individual page scores that helped us see the improvements firsthand. I
+                  would gladly recommend her work.&rdquo;
+                </p>
+              </blockquote>
+              <figcaption>Venkat, SAP Practice Head, TECNICS Integration Technologies</figcaption>
+              <p className="work-quote-note">
+                True Ledger and IGAP landing pages: SEO, AI search and page speed.{" "}
+                <Link href="/blog/tecnics-sap-landing-pages-case-study">Read the case study</Link>
+              </p>
+            </figure>
           </div>
           <div className="work-list">
             <h3>AI-visibility check (free)</h3>

@@ -21,6 +21,7 @@ export async function generateMetadata({
   const { slug } = await params;
   try {
     const post = getPostBySlug(slug);
+    const shareImage = post.ogImage ?? post.coverImage;
     return {
       title: post.seoTitle ?? post.title,
       description: post.description,
@@ -30,15 +31,15 @@ export async function generateMetadata({
         description: post.description,
         type: "article",
         publishedTime: post.date,
-        images: post.coverImage
-          ? [{ url: post.coverImage, width: 1200, height: 630 }]
+        images: shareImage
+          ? [{ url: shareImage, width: 1200, height: 630 }]
           : undefined,
       },
       twitter: {
         card: "summary_large_image",
         title: post.title,
         description: post.description,
-        images: post.coverImage ? [post.coverImage] : undefined,
+        images: shareImage ? [shareImage] : undefined,
       },
     };
   } catch {
@@ -66,9 +67,16 @@ export default async function BlogPost({
     headline: post.title,
     description: post.description,
     datePublished: post.date,
+    url: `https://insightconsole.in/blog/${post.slug}`,
+    mainEntityOfPage: `https://insightconsole.in/blog/${post.slug}`,
+    keywords: post.tags.join(", "),
+    ...(post.ogImage || post.coverImage
+      ? { image: `https://insightconsole.in${post.ogImage ?? post.coverImage}` }
+      : {}),
     author: {
       "@type": "Person",
       name: "Anantha Nanduri",
+      url: "https://insightconsole.in/about",
     },
   };
 
