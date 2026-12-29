@@ -1,44 +1,47 @@
 ---
 title: "What Building This Blog's Technical SEO With Claude Code Taught Me"
-description: "I used Claude Code and Vercel to build out this site's technical SEO and AEO foundation. Here's what actually mattered, and what was just noise."
+seoTitle: "Technical SEO With Claude Code: What Building My Blog Taught Me"
+description: "How I used Claude Code and Vercel to set up sitemaps, canonicals, JSON-LD, Core Web Vitals, Consent Mode v2 and llms.txt on my own blog."
 date: "2026-11-13"
 pillar: "analytics"
 tags: ["technical SEO", "AEO", "Vercel", "Claude Code"]
-tldr: "I built this blog's technical SEO and AEO foundation using Claude Code, deployed on Vercel. The AI tooling didn't replace the decisions. It compressed the time between deciding something and having it shipped and measurable. The parts that actually moved the needle: a correct sitemap and canonical tags, Core Web Vitals instrumented from day one instead of bolted on later, Consent Mode v2 done properly instead of a cookie banner for show, and a plain-language llms.txt file written specifically for AI answer engines, not just search crawlers. AI tooling only removes the implementation tax. The SEO strategy still has to be yours."
+tldr: "I built this blog's technical SEO and AEO with Claude Code and Vercel. The tools didn't make the decisions for me. They cut the time between deciding something and having it live and measured. What mattered: a correct sitemap and canonical tags, Core Web Vitals tracked from day one, Consent Mode v2 that really starts at denied, and a plain-language llms.txt file for AI answer engines, not just search crawlers. The tools remove the busywork. The SEO calls are still mine."
 ---
 
-I'll say the obvious thing first so we can get past it: I did not discover some secret by pointing Claude Code at Vercel. What I got was something more useful and less exciting. The implementation tax on good technical SEO dropped close to zero, which meant I actually did the parts I'd normally have talked myself out of.
+I didn't find a secret by pointing Claude Code at Vercel. What I got was more useful and a lot less exciting: the effort it takes to do technical SEO properly dropped close to zero. So I did the parts I'd normally have put off.
 
-Here's what that looked like in practice, and which pieces were worth the time.
+Here's what that looked like, and which parts were worth my time.
 
 ## The boring stuff that actually matters
 
-Technical SEO content online skews toward exotic tactics. The parts that moved the needle on this site were not exotic:
+Most technical SEO advice online is about clever tactics. What made a difference on this site was plain:
 
-- **A sitemap and robots.txt that are actually correct.** Mine silently pointed at `example.com` for days because an environment variable was never set in production. No amount of content strategy fixes a sitemap that's lying to Google about your own domain.
-- **Canonical tags on every post**, set explicitly rather than assumed, so syndication or accidental duplicate routes don't split authority across two URLs.
-- **Structured data (JSON-LD)** on every article, headline, description, publish date, author, so search engines don't have to guess what kind of page this is.
+- **A sitemap and robots.txt that are actually correct.** My sitemap pointed at `example.com` for days, because an environment variable was never set in production. I didn't notice. No content plan can fix a sitemap that tells Google the wrong domain.
+- **Canonical tags on every post**, set on purpose, not assumed. That way a duplicate route or a republished copy doesn't split ranking signals across two URLs.
+- **Structured data (JSON-LD)** on every article, with headline, description, publish date and author, so search engines don't have to guess what the page is.
 
-None of this needed AI judgment. It needed someone to actually do it instead of deferring it, and that's the part Claude Code sped up: writing and wiring the route handlers, the metadata exports, the JSON-LD blocks, correctly, on the first pass, instead of the usual two hours of trial and error with Next.js's metadata API.
+None of this needed AI judgment. It needed me to stop putting it off. That's where Claude Code helped: it wrote the route handlers, the metadata exports and the JSON-LD blocks correctly the first time, instead of my usual two hours of trial and error with Next.js's metadata API.
 
 ## Core Web Vitals, measured from day one
 
-The mistake I see most often, and almost made myself, is treating Core Web Vitals as a launch-week audit instead of an ongoing signal. I wired up the `web-vitals` package to report CLS, INP, LCP, FCP, and TTFB straight into GA4 as custom events before the site had a single real visitor. That means the first real user's experience is already data, not a guess I make three months from now when something feels slow.
+The mistake I see most, and almost made myself, is treating Core Web Vitals as a one-off check in launch week. I set up the `web-vitals` package to send CLS, INP, LCP, FCP and TTFB into GA4 as custom events before the site had a single real visitor. So my first reader's experience was already recorded. I won't be guessing in three months when something feels slow.
 
-Self-hosting fonts through `next/font` instead of loading them from Google's CDN directly also matters more than it sounds. It removes a render-blocking request and a third-party dependency from the critical path, for close to zero effort once you know to ask for it.
+I also self-host fonts through `next/font` instead of loading them from Google's servers. It sounds minor. It takes a render-blocking request and an outside dependency out of the page load, and once you know to ask for it, it costs almost nothing.
 
 ## Consent Mode v2, done properly
 
-I implemented Google's Consent Mode v2 with a real default-denied state that only updates after a visitor actually interacts with the consent banner, not a banner that's cosmetic while tracking fires regardless. This matters for two separate reasons: it's the compliant way to do it, and Google has started using consent signals as an input to how it models conversions when consent is withheld. Get this wrong and you're both out of compliance and quietly degrading your own data quality.
+I set up Google's Consent Mode v2 so it starts at "denied" and only changes after a visitor actually uses the consent banner. Plenty of sites have a banner that's just decoration while tracking fires anyway. I didn't want that, for two reasons. It's the compliant way to do it. And Google now uses consent signals when it models conversions for visitors who say no. If you get this wrong, you're out of compliance and you're quietly damaging your own data.
+
+This is more than a technical choice for me. I wrote about [why consent matters to me beyond compliance](/blog/immortal-hela-cells).
 
 ## The part most technical SEO content skips: AEO
 
-Technical SEO advice is still mostly written for a world where Googlebot is the only reader that matters. Increasingly, it isn't. I added an `llms.txt` file, a plain-language index of every post on this site, written for the AI systems that now answer questions by reading and summarizing pages directly, rather than just ranking them.
+Most technical SEO advice still assumes Googlebot is the only reader that matters. That's less true every month. I added an `llms.txt` file: a plain-language index of every post on this site, written for the AI tools that now answer questions by reading and summarizing pages, not just ranking them.
 
-This is the actual shift behind AEO and GEO as disciplines. The audience for your markup isn't a search index anymore. It's a model deciding whether to cite you in an answer. Writing for both at once, crawler-friendly structure *and* a clear, quotable plain-language summary, is the new baseline, not an optional extra.
+This is what AEO and GEO are really about. The reader of your markup is no longer only a search index. It's also a model deciding whether to cite you in an answer. I now treat writing for both as the baseline: clean structure for crawlers, and a clear plain-language summary a model can quote.
 
 ## What I'd tell someone about to do the same thing
 
-Claude Code and Vercel made the feedback loop between "I should fix this" and "this is live and measurable" nearly instant. That's genuinely valuable. But it's worth being precise about what it did and didn't do. It didn't decide that Core Web Vitals needed instrumenting on day one, that Consent Mode had to be real instead of cosmetic, or that an `llms.txt` file was worth writing before the site had any traffic to speak of. Those were calls I made because of what I'd learned setting up [GA4 the slow, careful way](/blog/ga4-for-beginners-setting-up-your-first-property). The tooling just meant I could act on the call the same afternoon instead of the same quarter.
+Claude Code and Vercel made the gap between "I should fix this" and "it's live and measured" almost instant. That's valuable. But I want to be clear about what the tools did and didn't do. They didn't decide that Core Web Vitals needed tracking from day one, that Consent Mode had to be real, or that an `llms.txt` file was worth writing before I had traffic. I made those calls because of what I learned setting up [GA4 the slow, careful way](/blog/ga4-for-beginners-setting-up-your-first-property). The tools just let me act on them the same afternoon instead of the same quarter.
 
-If you're newer to this, I'd still start where I started: get the [GA4 property structure right first](/blog/ga4-for-beginners-setting-up-your-first-property), then layer technical SEO on top of clean data instead of around it.
+If you're newer to this, start where I started. Get the [GA4 property structure right first](/blog/ga4-for-beginners-setting-up-your-first-property), then build technical SEO on top of clean data.

@@ -1,35 +1,39 @@
 ---
 title: "What Henrietta Lacks Teaches Me About Consent in Data"
-description: "A personal take on the Henrietta Lacks story and why it's become the lens I use for thinking about consent, ownership, and analytics today."
+description: "The Henrietta Lacks and HeLa cells story, and why it shapes how I think about consent, Consent Mode and the analytics data I collect."
 date: "2026-11-10"
 pillar: "healthcare"
 tags: ["healthcare", "medical ethics", "consent"]
 heroVisual: "dividing-cell"
-tldr: "Henrietta Lacks' cells were taken without her knowledge in 1951, and her family didn't find out for nearly sixty years, even as those cells became load-bearing infrastructure for the polio vaccine, cancer research, and COVID-19 vaccine research. The lesson I take isn't that 1951 was a different era. It's the sixty-year gap itself. Every time I decide what this blog tracks and what a visitor has actually agreed to, I come back to the same question underneath both cases: does the person the data came from know what's happening to it, in terms they'd actually recognize as true? Compliance and honesty aren't the same test, and the gap between them is usually where the real damage happens."
+tldr: "In 1951 doctors took Henrietta Lacks' cells without asking her. Her family only found out in 1973, about 22 years later, and it took until 2013 for them to get any say in how her cell line's genome data is used. Meanwhile her cells went into polio vaccine work, cancer and HIV research, and COVID-19 vaccine research. The lesson I take is the gap: the people the data came from were among the last to know. Every time I decide what this blog tracks, I ask the same question: does the person the data came from know what's happening to it, in words they'd recognize as true? Being compliant and being honest are different tests."
 ---
 
-I keep a short list of stories I come back to when I want to think clearly about consent. Henrietta Lacks is at the top of it. Not because the science is remarkable, though it is, but because the story refuses to let "informed consent" stay an abstraction. It makes you sit with a very specific, very uncomfortable question: *what happens to a piece of you after you've stopped being able to say yes or no to how it's used?*
+There are a few stories I come back to whenever I want to think clearly about consent. Henrietta Lacks is the first one. The science is remarkable, and I still think about it. What keeps me coming back, though, is that her story won't let "informed consent" stay a phrase on a form. It asks something uncomfortable: what happens to a part of you once you can no longer say yes or no to how it's used?
 
 ## The part most retellings undersell
 
-Here's the detail that sticks with me most. Henrietta Lacks' cells were taken in 1951, during treatment for cervical cancer at Johns Hopkins, without her knowledge. That part gets mentioned in almost every version of this story. What gets glossed over is *how long the asymmetry lasted*. Her family didn't find out her cells had been taken, let alone that they'd become one of the most-used tools in modern biomedical research, for nearly sixty years. Six decades where one side of that relationship had full knowledge and the other had none.
+In 1951, while Henrietta Lacks was being treated for cervical cancer at Johns Hopkins, doctors took a sample of her cells. Nobody asked her. Most retellings say that much.
 
-Sixty years is longer than most careers. It's long enough for an entire field of bioethics to be built, for HIPAA to be written into law, for "informed consent" to become a standard phrase in every clinical trial on earth. And still, the specific people this happened to were the last to know.
+What I think gets less attention is how long the imbalance lasted. Her family [found out in 1973](https://bloodcancer.org.uk/news/the-stolen-legacy-of-henrietta-lacks/), about 22 years later, and only because a scientist contacted her children for blood samples. By then her cells were in labs around the world. It took until 2013, 62 years after the sample was taken, for the family to get any say in how her cell line's genome data is used, through [an agreement with the US National Institutes of Health](https://www.genome.gov/sites/default/files/media/files/2019-07/hela_timeline.pdf).
 
-That gap is the whole lesson, for me. Not the cells. The gap.
+In those decades, a whole field of bioethics grew up. Informed consent became standard wording in clinical trials. And the people this happened to were still among the last to be asked.
+
+For me, that gap is the lesson. The cells come second.
 
 ## Why the science doesn't let you look away
 
-The reason this story has staying power instead of fading into a historical footnote is that the thing taken from her turned out to matter *enormously*. Her cells, nicknamed "HeLa," didn't behave like the cell samples researchers were used to. Most died within a day outside the body. Hers kept dividing, doubling roughly every 20 to 24 hours, indefinitely. That one property is the reason HeLa cells ended up inside the development of the polio vaccine, decades of cancer and HIV research, and, much later, COVID-19 vaccine research. They've even been flown into orbit to study how living cells behave in zero gravity.
+The story didn't fade into a footnote because what was taken from her turned out to matter enormously. Her cells, named "HeLa", didn't behave like the samples researchers were used to. Most cells died soon after leaving the body. Hers kept dividing, roughly every 20 to 24 hours, and didn't stop. Because of that, HeLa cells went into work on the polio vaccine, decades of cancer and HIV research, and later COVID-19 vaccine research. They've even been flown to space to study how cells behave without gravity.
 
-If the cells had been unremarkable, this might have stayed a private medical footnote. Because they weren't, the ethical question got dragged into the light on a scale nobody could ignore. A single, nonconsensual act became load-bearing infrastructure for essentially all of modern medicine.
+If the cells had been ordinary, this might have stayed a private medical matter. Because they weren't, the ethics question became impossible to ignore. One act without consent ended up underneath a huge share of modern medicine.
 
 ## The question I actually sit with
 
-I don't think the useful takeaway here is "medical research was shadier in 1951, good thing we've fixed it." The specific legal gaps have mostly closed. The underlying tension hasn't.
+I don't think the lesson is "research was shadier in 1951, good thing that's fixed". Many of the legal gaps have closed. The tension underneath hasn't.
 
-Every time I set up tracking on this blog, deciding what counts as a meaningful event, what gets stored, what a visitor has actually agreed to versus what I could technically collect, I think about the sixty-year gap. It's part of why [Consent Mode on this site defaults to denied until someone actually says otherwise](/blog/technical-seo-lessons-from-building-this-with-claude-code), instead of firing first and asking later. Not because cookie consent and cervical cancer treatment are morally equivalent. They obviously aren't. But the same structural question sits underneath both: *does the person the data came from know what's happening to it, in terms they'd actually recognize as true?*
+Every time I set up tracking on this blog, I think about that gap. What counts as a meaningful event? What gets stored? What has a visitor actually agreed to, compared with what I could technically collect? It's part of why [Consent Mode on this site stays at "denied" until a visitor says otherwise](/blog/technical-seo-lessons-from-building-this-with-claude-code), instead of firing first and asking later.
 
-That's a harder bar than "did we technically disclose this somewhere." Henrietta Lacks' doctors could probably have pointed to the consent norms of 1951 and called it compliant. It still wasn't right, and it still took sixty years for the people most affected to find out. Compliance and honesty aren't the same test, and the gap between them is usually where the real damage happens, whether the asymmetry runs for sixty years or just exists for sixty milliseconds, in the moment between a page loading and a visitor realizing what just got recorded about them.
+Cookie consent and cancer treatment are not the same thing, morally or otherwise. But the same question sits under both: does the person the data came from know what's happening to it, in words they'd recognize as true?
 
-I don't have a clean ending for this one. I just notice I keep reaching for Henrietta Lacks' name whenever "consent" starts to feel like a checkbox instead of a question.
+That's a higher bar than "we disclosed it somewhere". Her doctors could probably have said they followed the norms of 1951. It still wasn't right. Being compliant and being honest are different tests, and the harm usually happens in the space between them. Sometimes that space lasts decades. On a website, it can last the few milliseconds between a page loading and a visitor realizing what was just recorded about them.
+
+I don't have a neat ending for this one. I just notice that I reach for her name whenever consent starts to feel like a checkbox instead of a question.

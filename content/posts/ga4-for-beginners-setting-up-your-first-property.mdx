@@ -1,46 +1,49 @@
 ---
 title: "GA4 for Beginners: Setting Up Your First Property the Right Way"
-description: "A step-by-step walkthrough of creating a Google Analytics 4 property, wiring up the install, and avoiding the mistakes most beginners make in week one."
+seoTitle: "GA4 for Beginners: How I Set Up My First Property"
+description: "How I set up GA4 for my own blog: property structure, data stream, install, key events, and why I ignored day-one data. A beginner's walkthrough."
 date: "2026-10-30"
 pillar: "analytics"
 tags: ["GA4", "Google Analytics", "tutorial"]
-tldr: "Setting up GA4 for the first time goes wrong on decisions that are hard to undo later, not a missing snippet. Create a dedicated property (not just an account) if this is for an employer or client. Add a Web data stream to get your Measurement ID, and install via Google Tag Manager if you'll add more tags later. It saves you from touching code again. Before you publish anything, decide which events actually matter (scroll depth, outbound clicks, time on page) and mark them as key events. Give GA4 24-48 hours before trusting any report beyond Realtime."
+tldr: "When I set up GA4 for this blog, the snippet was the easy part. The decisions around it were the ones I'd have hated to undo: property structure, what counts as a conversion, and clean data from the first visit. I kept one account and one property for my own blog, and I'd always give a client their own property under their account. I added a Web data stream and saved the Measurement ID. Tag Manager costs a bit more setup but saves code changes later. I picked my key events (scroll depth, outbound clicks, time on page) before I published anything, and I waited a few days before trusting any report beyond Realtime."
 ---
 
-Most people setting up GA4 for the first time don't mess up the snippet. They mess up the decisions that are hard to undo later: how the property is structured, what counts as a conversion, whether the data is clean from day one.
+When I set up GA4 for this blog, the snippet was the quick part. The decisions around it took me much longer, and those are the ones I'd have hated to undo later: how the property is structured, what counts as a conversion, and whether the data is clean from the first visit. Here's how I did it, in the order I did it.
 
 ## 1. Create the property, not just the account
 
-A Google Analytics **account** can hold multiple **properties**. If this is a personal project, one account with one property is fine. If you're setting this up for an employer or client, create a dedicated property under their account. Never bury a client's data inside your personal account.
+The first thing I had to get straight in my head: a Google Analytics **account** can hold several **properties**. For my own blog, one account with one property is enough.
+
+Client work is different. When I set up GA4 for someone else, I create a separate property under their account. I never keep a client's data inside my personal account, because the day we part ways, it has to go with them cleanly.
 
 ## 2. Pick your data stream correctly
 
-For a blog, you'll add a **Web** data stream. GA4 generates a Measurement ID (`G-XXXXXXX`), the thing that ties your site's traffic to this specific property. Keep it somewhere safe. You'll need it for the install and for connecting Search Console later.
+This is a blog, so I added a **Web** data stream. GA4 then gives you a Measurement ID (`G-XXXXXXX`). That ID is what ties the site's traffic to this property. I saved it straight away, because I needed it again for the install and later for connecting Search Console.
 
 ## 3. Install it once, correctly
 
-There are three common ways to install GA4:
+I looked at the three usual ways to install GA4:
 
-- **gtag.js snippet** directly in your site's `<head>`, the simplest route for a small static site
-- **Google Tag Manager**, more setup up front, but it lets you manage tags without redeploying code later
-- **Framework-native integration** (a Next.js GA4 component, for example), the cleanest option if you're already shipping code regularly
+- **gtag.js snippet** in the site's `<head>`. Simplest, and fine for a small static site.
+- **Google Tag Manager.** More setup on day one, but after that you can add or change tags without touching code.
+- **Framework-native integration**, like a Next.js GA4 component. Cleanest if you already ship code often.
 
-For a portfolio project like this blog, Google Tag Manager is worth the extra 20 minutes. Your first AdSense tag, your first conversion pixel, any future experiment: none of it requires touching code again.
+For a blog like this one, I think Tag Manager is worth the extra setup. The next tag you add, whether that's an ad tag or a conversion pixel, won't need a code change.
 
 ## 4. Define your key events before you need them
 
-GA4 tracks events, not just pageviews. Before you publish your first post, decide what actually matters:
+GA4 tracks events, not only pageviews. Before I published my first post, I decided what I actually wanted to know about readers:
 
-- Scroll depth past 75% (signals real reading, not a bounce)
-- Outbound link clicks (useful once you add affiliate or resource links)
-- Time on page past a meaningful threshold
+- Did they scroll past 75% of the post? That tells me someone read it rather than bounced.
+- Did they click an outbound link? This matters more once I add resource or affiliate links.
+- Did they stay on the page long enough to have read something?
 
-Mark these as **key events** (GA4's version of conversions) so your reports highlight them instead of burying them in raw event counts.
+I marked these as **key events**, GA4's word for conversions, so they show up in reports instead of getting lost in raw event counts.
 
 ## 5. Don't trust day-one data
 
-GA4 takes 24 to 48 hours to fully populate standard reports. Use **Realtime** to confirm the install is firing, but don't make decisions off it. Give it a few days before you trust any trend.
+GA4 takes 24 to 48 hours to fill its standard reports. I used **Realtime** to check the install was firing, and then I left it alone. I didn't read anything into the numbers until a few days had passed.
 
 ---
 
-This is article one of an ongoing series documenting the GA4 setup for this exact blog. Real screenshots and real numbers will follow as traffic comes in. Once the property itself is right, the next layer is [the technical SEO and AEO work built on top of it](/blog/technical-seo-lessons-from-building-this-with-claude-code), and why I instrumented Core Web Vitals and Consent Mode before the site had a single real visitor.
+This is the first post in a series on how I set up analytics for this blog. Once the property was right, I moved on to [the technical SEO and AEO work built on top of it](/blog/technical-seo-lessons-from-building-this-with-claude-code), including why I set up Core Web Vitals and Consent Mode before the site had a single real visitor.
