@@ -469,3 +469,32 @@ a { color: inherit; }
 }
 .home-section .hud-prose p { margin: 0 0 18px; line-height: 1.75; font-size: 17px; }
 .home-section .hud-prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- client quote strip, homepage top ---------- */
+.quote-strip {
+  position: relative;
+  z-index: 1;
+  background: rgba(184, 51, 106, 0.08);
+  border-bottom: 1px solid rgba(184, 51, 106, 0.18);
+}
+.quote-strip p {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 40px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--text-secondary);
+}
+.quote-strip-text { font-family: var(--font-display); font-weight: 600; font-size: 17px; color: var(--amber); }
+.quote-strip-who { color: var(--text-secondary); }
+.quote-strip-link { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) {
+  .quote-strip p { padding: 10px 24px; font-size: 14px; }
+  .quote-strip-text { font-size: 16px; }
+}

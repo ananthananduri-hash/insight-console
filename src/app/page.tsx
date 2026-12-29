@@ -159,6 +159,16 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
+      <aside className="quote-strip" aria-label="What a client says">
+        <p>
+          <span className="quote-strip-text">&ldquo;I would gladly recommend her work.&rdquo;</span>{" "}
+          <span className="quote-strip-who">Venkat, SAP Practice Head, TECNICS</span>{" "}
+          <Link href="/blog/tecnics-sap-landing-pages-case-study" className="quote-strip-link">
+            Read the case study
+          </Link>
+        </p>
+      </aside>
+
       <section className="home-hero">
         <div className="home-hero-photo">
           <Image
