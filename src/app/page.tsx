@@ -167,7 +167,7 @@ export default function Home() {
             fill
             priority
             placeholder="blur"
-            sizes="(max-width: 760px) 132px, (max-width: 980px) 220px, 300px"
+            sizes="(max-width: 760px) 88px, (max-width: 980px) 160px, 200px"
             className="grayscale-media"
             style={{ objectFit: "cover", objectPosition: "center 18%" }}
           />
