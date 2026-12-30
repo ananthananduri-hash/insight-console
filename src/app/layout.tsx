@@ -32,9 +32,13 @@ const plexSans = IBM_Plex_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL("https://insightconsole.in"),
   title: {
-    default: "Insight Console",
+    default: "Insight Console by Anantha Nanduri",
     template: "%s | Insight Console",
   },
+  applicationName: "Insight Console",
+  authors: [{ name: "Anantha Nanduri", url: "https://insightconsole.in/about" }],
+  creator: "Anantha Nanduri",
+  openGraph: { siteName: "Insight Console by Anantha Nanduri" },
   description:
     "SEO, AEO and GA4 notes from a former pharma scientist, written from real work on this site and for clients.",
 };

@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Image from "next/image";
+import Link from "next/link";
+import headshot from "../../../../public/images/headshot.jpg";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import { getAllSlugs, getPostBySlug } from "@/lib/posts";
@@ -31,6 +34,8 @@ export async function generateMetadata({
         description: post.description,
         type: "article",
         publishedTime: post.date,
+        modifiedTime: post.updated ?? post.date,
+        authors: ["Anantha Nanduri"],
         images: shareImage
           ? [{ url: shareImage, width: 1200, height: 630 }]
           : undefined,
@@ -67,6 +72,7 @@ export default async function BlogPost({
     headline: post.title,
     description: post.description,
     datePublished: post.date,
+    dateModified: post.updated ?? post.date,
     url: `https://insightconsole.in/blog/${post.slug}`,
     mainEntityOfPage: `https://insightconsole.in/blog/${post.slug}`,
     keywords: post.tags.join(", "),
@@ -75,9 +81,16 @@ export default async function BlogPost({
       : {}),
     author: {
       "@type": "Person",
+      "@id": "https://insightconsole.in/#anantha",
       name: "Anantha Nanduri",
       url: "https://insightconsole.in/about",
+      jobTitle: "SEO and AI-search consultant",
+      sameAs: [
+        "https://www.linkedin.com/in/ananthananduri/",
+        "https://www.upwork.com/freelancers/~01fb69bae19d0b54bb",
+      ],
     },
+    publisher: { "@id": "https://insightconsole.in/#anantha" },
   };
 
   return (
@@ -139,6 +152,37 @@ export default async function BlogPost({
         >
           {post.title}
         </h1>
+        <div className="mt-5 flex items-center gap-3">
+          <Image
+            src={headshot}
+            alt=""
+            width={40}
+            height={40}
+            className="grayscale-media"
+            style={{ width: "40px", height: "40px", borderRadius: "50%", objectFit: "cover", border: "1px solid var(--border)" }}
+          />
+          <div style={{ fontSize: "14px", lineHeight: 1.45, color: "var(--text-secondary)" }}>
+            <div>
+              By{" "}
+              <Link href="/about" rel="author" style={{ color: "var(--text-primary)", fontWeight: 600 }}>
+                Anantha Nanduri
+              </Link>
+              , former pharma R&amp;D scientist, now in SEO and AI search
+            </div>
+            {post.updated && post.updated !== post.date && (
+              <div style={{ color: "var(--text-tertiary)" }}>
+                Updated{" "}
+                <time dateTime={post.updated}>
+                  {new Date(post.updated).toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                  })}
+                </time>
+              </div>
+            )}
+          </div>
+        </div>
         <p style={{ marginTop: "16px", fontSize: "17px", lineHeight: 1.6, color: "var(--text-secondary)" }}>
           {post.description}
         </p>

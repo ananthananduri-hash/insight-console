@@ -3,8 +3,33 @@ import Link from "next/link";
 import Image from "next/image";
 import headshot from "../../../public/images/headshot.jpg";
 
+const SITE_URL = "https://insightconsole.in";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": `${SITE_URL}/about#profile`,
+  url: `${SITE_URL}/about`,
+  name: "About Anantha Nanduri",
+  isPartOf: { "@id": `${SITE_URL}/#website` },
+  mainEntity: {
+    "@type": "Person",
+    "@id": `${SITE_URL}/#anantha`,
+    name: "Anantha Nanduri",
+    url: `${SITE_URL}/about`,
+    image: `${SITE_URL}/images/headshot.jpg`,
+    jobTitle: "SEO and AI-search consultant",
+    sameAs: [
+      "https://www.linkedin.com/in/ananthananduri/",
+      "https://www.upwork.com/freelancers/~01fb69bae19d0b54bb",
+      "https://github.com/ananthananduri-hash",
+    ],
+  },
+};
+
 export const metadata: Metadata = {
-  title: "About",
+  title: "About Anantha Nanduri",
+  alternates: { canonical: "/about" },
   description:
     "A scientist's decade in pharma R&D, meeting a second career built from scratch in marketing analytics.",
 };
@@ -12,6 +37,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-14">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="section-label mb-6">
         ABOUT <span className="rule" />
       </div>
@@ -44,7 +70,7 @@ export default function AboutPage() {
             margin: 0,
           }}
         >
-          About
+          About Anantha Nanduri
         </h1>
       </div>
       <div className="hud-prose" style={{ maxWidth: "65ch" }}>

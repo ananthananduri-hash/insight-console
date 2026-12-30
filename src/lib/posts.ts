@@ -14,6 +14,7 @@ export type PostMeta = {
   title: string;
   description: string;
   date: string;
+  updated?: string;
   pillar: Pillar;
   tags: string[];
   readingTime: string;
@@ -46,6 +47,7 @@ export function getPostBySlug(slug: string): Post {
     title: data.title,
     description: data.description,
     date: data.date,
+    updated: data.updated,
     pillar: data.pillar,
     tags: data.tags ?? [],
     readingTime: readingTime(content).text,

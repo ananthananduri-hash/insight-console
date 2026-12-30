@@ -8,6 +8,8 @@ import sidePhoto from "../../public/images/anantha-side.jpg";
 
 const SITE_URL = "https://insightconsole.in";
 const LINKEDIN = "https://www.linkedin.com/in/ananthananduri/";
+const UPWORK = "https://www.upwork.com/freelancers/~01fb69bae19d0b54bb";
+const GITHUB = "https://github.com/ananthananduri-hash";
 const GA_CERT_URL = "https://skillshop.credential.net/655a686a-7255-4111-bc34-a1e544ec0528";
 const PAGESPEED_URL = "https://pagespeed.web.dev/analysis?url=https%3A%2F%2Finsightconsole.in%2F";
 
@@ -17,7 +19,7 @@ const SPEED = { mobile: 98, desktop: 99, tested: "2026-12-29", testedLabel: "29 
 
 const SKILLS = ["AEO and GEO", "Technical SEO", "GA4", "Link building", "Digital PR", "Content for B2B tech"];
 
-const TITLE = "SEO and AEO Notes from a Pharma Scientist | Insight Console";
+const TITLE = "SEO and AEO Notes by Anantha Nanduri | Insight Console";
 const DESCRIPTION =
   "I spent ten years in pharma labs before moving into SEO. Here I write up real work on AI-search visibility, GA4, link building and pharma marketing.";
 
@@ -28,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/",
-    siteName: "Insight Console",
+    siteName: "Insight Console by Anantha Nanduri",
     title: "I used to test drugs. Now I test what gets found.",
     description: "Notes on SEO, AEO and GA4 from a former pharma scientist, with the numbers.",
     images: [{ url: "/images/headshot.jpg", width: 1106, height: 1422, alt: "Anantha Nanduri" }],
@@ -100,6 +102,7 @@ export default function Home() {
         "@id": `${SITE_URL}/#website`,
         url: `${SITE_URL}/`,
         name: "Insight Console",
+        alternateName: ["Insight Console by Anantha Nanduri", "insightconsole.in"],
         inLanguage: "en",
         description: "SEO, AEO and GA4 notes from a former pharma scientist, written from real work.",
         publisher: { "@id": `${SITE_URL}/#anantha` },
@@ -132,7 +135,7 @@ export default function Home() {
           "Link building",
           "Pharmaceutical R&D",
         ],
-        sameAs: [LINKEDIN],
+        sameAs: [LINKEDIN, UPWORK, GITHUB],
         hasCredential: {
           "@type": "EducationalOccupationalCredential",
           name: "Google Analytics Certification (2026)",

@@ -20,20 +20,30 @@ export async function GET() {
     );
   }
 
-  const body = `# Insight Console
+  const body = `# Insight Console by Anantha Nanduri
 
-> A personal blog by Anantha Nanduri documenting hands-on marketing analytics
-> (GA4, Search Console, SEO/AEO/GEO), an active job search in marketing
-> analytics, and healthcare marketing analytics - a niche most generalist
-> marketing content skips. Every post reflects a real decision made building
-> this exact site; nothing here is hypothetical.
+> Insight Console is the personal site of Anantha Nanduri, an SEO and
+> AI-search (AEO and GEO) consultant in India. Before marketing, Anantha spent
+> about ten years in pharmaceutical R&D at Apotex, Dr. Reddy's, Biocon and the
+> United States Pharmacopeia. The site writes up real work on AI-search
+> visibility, technical SEO, GA4 and link building, for this site and for
+> clients, with the numbers.
 
-## About
+## Work with Anantha
 
-- [About](${SITE_URL}/about): Who writes this and why the site exists.
+- [Services](${SITE_URL}/#work): AI-visibility audits for ChatGPT, Gemini and Google AI Overviews, technical SEO and GA4, and white-hat off-page SEO and link building.
+- [Case study: SAP landing pages for SEO and AI search](${SITE_URL}/blog/tecnics-sap-landing-pages-case-study): two SAP product pages built for Google and AI answers; the client approved the optimized page with no edits.
+- [About Anantha Nanduri](${SITE_URL}/about): background, from pharma R&D to SEO.
+- [LinkedIn](https://www.linkedin.com/in/ananthananduri/) and [Upwork](https://www.upwork.com/freelancers/~01fb69bae19d0b54bb): profiles for contact and hiring.
+
+## Products
+
+- [Cited or Invisible: AI Search Visibility Audit Kit](${SITE_URL}/ai-visibility-audit-kit): a 30-minute AEO and GEO scorecard with 40 checks and a 30-day plan.
+- [Off-Page Desk](${SITE_URL}/off-page-desk): a Notion system for off-page SEO, from outreach to outcome reporting.
+- [Kite Planner 2027](${SITE_URL}/kite-planner-2027): a free planner with 12-week cycles and a habit tracker.
 
 ${Object.entries(sections)
-  .map(([label, items]) => `## ${label}\n\n${items.join("\n")}`)
+  .map(([label, items]) => `## ${label} posts\n\n${items.join("\n")}`)
   .join("\n\n")}
 `;
 
