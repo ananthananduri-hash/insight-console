@@ -384,6 +384,23 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="home-section" aria-labelledby="kit">
+          <div className="hud-panel desk-panel">
+            <h2 id="kit" className="home-h2">
+              Find out if AI search names your company
+            </h2>
+            <p>
+              The Cited or Invisible Audit Kit is the scorecard I use in AI visibility audits: 40
+              checks in 8 areas, a score out of 100, a 10-question test across ChatGPT, Gemini,
+              Perplexity, AI Overviews and Copilot, and a 30-day plan. It takes about 30 minutes and
+              costs ₹1,999 on Kreato.
+            </p>
+            <Link href="/ai-visibility-audit-kit" className="btn btn-solid">
+              See the Audit Kit
+            </Link>
+          </div>
+        </section>
+
         <section id="work" className="home-section work-grid" aria-labelledby="work-h">
           <div>
             <h2 id="work-h" className="home-h2">

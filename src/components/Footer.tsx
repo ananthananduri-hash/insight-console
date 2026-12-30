@@ -15,6 +15,7 @@ export default function Footer() {
         <span style={{ display: "flex", gap: "18px", flexWrap: "wrap" }}>
           <Link href="/about">About</Link>
           <Link href="/off-page-desk">Off-Page Desk</Link>
+          <Link href="/ai-visibility-audit-kit">Audit Kit</Link>
           <a href="https://www.linkedin.com/in/ananthananduri/" rel="noopener">
             LinkedIn
           </a>
