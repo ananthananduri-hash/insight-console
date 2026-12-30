@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 // Left empty while Dodo can't take payments yet.
 const BUY_LINKS = {
   kreato: "https://kreato.co.in/anantha-nanduri/562a9ed3-77cb-4f22-ac09-d5e60d2e2535",
-  bundle: "https://kreato.co.in/anantha-nanduri",
+  bundle: "https://kreato.co.in/anantha-nanduri/bd95514b-9231-4dab-b856-dfb223625087",
   dodo: "",
 };
 
@@ -215,9 +215,9 @@ export default function AuditKitPage() {
         <h3>Want the bundle?</h3>
         <p>
           The ₹2,999 bundle adds Kite Leader Desk, my dashboard add-on for the Kite Planner. Score your
-          AI visibility once, then track it every week next to your goals and numbers. It&apos;s on my{" "}
+          AI visibility once, then track it every week next to your goals and numbers. It&apos;s on{" "}
           <a href={BUY_LINKS.bundle} target="_blank" rel="noopener noreferrer">
-            Kreato store
+            Kreato
           </a>
           .
         </p>
