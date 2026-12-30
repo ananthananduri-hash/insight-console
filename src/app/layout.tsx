@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import ConsentBanner from "@/components/ConsentBanner";
+import MicrosoftClarity from "@/components/MicrosoftClarity";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={null}>
           <GoogleAnalytics />
         </Suspense>
+        <MicrosoftClarity />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />

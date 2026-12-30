@@ -1,3 +1,9 @@
+declare global {
+  interface Window {
+    clarity?: (...args: unknown[]) => void;
+  }
+}
+
 export const CONSENT_STORAGE_KEY = "measured-notes:analytics-consent";
 
 export type ConsentChoice = "granted" | "denied";
@@ -24,5 +30,9 @@ export function setStoredConsent(choice: ConsentChoice) {
     ad_storage: "denied",
     ad_user_data: "denied",
     ad_personalization: "denied",
+  });
+  window.clarity?.("consentv2", {
+    ad_Storage: "denied",
+    analytics_Storage: choice,
   });
 }
